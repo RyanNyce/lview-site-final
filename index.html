@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>LView Properties — Your Home Away From Home</title>
+  <meta name="description" content="A thoughtfully stocked, warm home designed to feel like your own. Book our Airbnb property today."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="main-nav">
+  <div class="nav-logo">L<em>V</em>iew <span style="color:var(--taupe);font-weight:300;font-size:.9em">Properties</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-page="home"     onclick="showPage('home')">Home</button>
+    <button class="nav-tab"        data-page="kitchen"  onclick="showPage('kitchen')">Kitchen</button>
+    <button class="nav-tab"        data-page="devices"  onclick="showPage('devices')">Smart Devices</button>
+    <button class="nav-tab"        data-page="checkout" onclick="showPage('checkout')">Checkout</button>
+    <button class="nav-tab"        data-page="faq"      onclick="showPage('faq')">FAQ</button>
+    <button class="nav-tab"        data-page="contact"  onclick="showPage('contact')">Contact</button>
+  </div>
+  <button class="nav-book" onclick="window.open('https://www.airbnb.com/rooms/1598025345806210863','_blank')">Book on Airbnb ✦</button>
+</nav>
+
+<!-- ─── LIGHTBOX ─── -->
+<div class="lb" id="lb" onclick="closeLightbox(event)">
+  <div class="lb-inner">
+    <button class="lb-close" onclick="document.getElementById('lb').classList.remove('open')">✕</button>
+    <img id="lb-img" src="" alt=""/>
+    <div class="lb-cap" id="lb-cap"></div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     HOME PAGE
+════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <div class="hero">
+    <div class="hero-left">
+      <p class="eyebrow">✦ Welcome to LView Properties</p>
+      <h1 class="hero-title">Your <em>perfect</em><br/>getaway<br/>awaits.</h1>
+      <p class="hero-sub">A thoughtfully stocked, warm home designed to feel like your own — safe, comfortable, and ready from the moment you walk in.</p>
+      <div class="hero-btns">
+        <a href="https://www.airbnb.com/rooms/1598025345806210863" target="_blank" class="btn-dark">Book on Airbnb</a>
+        <button class="btn-ghost" onclick="showPage('kitchen')">See the Kitchen →</button>
+      </div>
+      <div class="stars">★★★★★ <span style="font-size:.8rem;color:var(--taupe);margin-left:.4rem;">Exceptional guest experience</span></div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-house">🏡</div>
+      <h2>LView Properties</h2>
+      <p>A home designed for you</p>
+      <div class="hero-badge">
+        <div class="hero-badge-icon">📍</div>
+        <div>
+          <strong>Now Booking on Airbnb</strong>
+          <span>Fully stocked &amp; ready for guests</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span class="stat-n">5★</span><span class="stat-l">Guest Rating</span></div>
+    <div class="stat"><span class="stat-n">24/7</span><span class="stat-l">Host Support</span></div>
+    <div class="stat"><span class="stat-n">100%</span><span class="stat-l">Privacy Compliant</span></div>
+    <div class="stat"><span class="stat-n">1</span><span class="stat-l">Exclusive Property</span></div>
+  </div>
+
+  <div class="quick-links">
+    <div class="ql-card reveal" onclick="showPage('kitchen')">
+      <span class="ql-icon">🍳</span>
+      <div class="ql-title">Kitchen</div>
+      <div class="ql-desc">Browse every cabinet, drawer &amp; appliance — fully stocked for real cooking.</div>
+    </div>
+    <div class="ql-card reveal" onclick="showPage('devices')">
+      <span class="ql-icon">🔒</span>
+      <div class="ql-title">Smart Devices</div>
+      <div class="ql-desc">Full transparency on every safety device in the home — no surprises.</div>
+    </div>
+    <div class="ql-card reveal" onclick="showPage('checkout')">
+      <span class="ql-icon">🗝️</span>
+      <div class="ql-title">Checkout</div>
+      <div class="ql-desc">Simple, friendly steps to follow before you leave.</div>
+    </div>
+    <div class="ql-card reveal" onclick="showPage('faq')">
+      <span class="ql-icon">💬</span>
+      <div class="ql-title">FAQ</div>
+      <div class="ql-desc">Answers to the most common questions from our guests.</div>
+    </div>
+  </div>
+
+  <div class="book-banner">
+    <div>
+      <h2>Ready to book?</h2>
+      <p>Check availability and reserve your dates directly on Airbnb.</p>
+    </div>
+    <a href="https://www.airbnb.com/rooms/1598025345806210863" target="_blank" class="btn-airbnb">🏠 View Our Airbnb Listing →</a>
+  </div>
+
+  <footer>
+    <div class="f-logo">L<em>V</em>iew <span style="color:var(--taupe);font-weight:300">Properties</span></div>
+    <div class="f-copy">© 2025 LView Properties · All rights reserved</div>
+    <a href="https://www.airbnb.com/rooms/1598025345806210863" target="_blank" class="f-link">Book on Airbnb →</a>
+  </footer>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     KITCHEN PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-kitchen">
+  <div class="page-header">
+    <p class="eyebrow">✦ Fully Stocked</p>
+    <h1>The Kitchen</h1>
+    <p>Everything you need to cook real meals. Browse our cabinets, drawers, and appliances — nothing is hidden.</p>
+  </div>
+
+  <div class="photo-grid">
+
+    <div class="photo-card" onclick="openLightbox(this)">
+      <div class="photo-wrap">
+        <img src="images/IMG_0062.JPG" alt="Pantry & Cooking Essentials" loading="lazy"/>
+        <div class="photo-overlay"><span>View</span></div>
+      </div>
+      <div class="photo-info">
+        <strong>Pantry &amp; Cooking Essentials</strong>
+        <span>Mugs, plates, spices &amp; cooking oils</span>
+      </div>
+    </div>
+
+    <div class="photo-card" onclick="openLightbox(this)">
+      <div class="photo-wrap">
+        <img src="images/IMG_0063.JPG" alt="Mugs & Drinking Glasses" loading="lazy"/>
+        <div class="photo-overlay"><span>View</span></div>
+      </div>
+      <div class="photo-info">
+        <strong>Mugs &amp; Drinking Glasses</strong>
+        <span>A large collection of fun mugs and glasses for every drink</span>
+      </div>
+    </div>
+
+    <div class="photo-card" onclick="openLightbox(this)">
+      <div class="photo-wrap">
+        <img src="images/IMG_0064.JPG" alt="Pots & Pans" loading="lazy"/>
+        <div class="photo-overlay"><span>View</span></div>
+      </div>
+      <div class="photo-info">
+        <strong>Pots &amp; Pans</strong>
+        <span>Non-stick skillets, saucepans &amp; a large pot with gold handles</span>
+      </div>
+    </div>
+
+    <div class="photo-card" onclick="openLightbox(this)">
+      <div class="photo-wrap">
+        <img src="images/IMG_0065.JPG" alt="Baking Pans & Carrier" loading="lazy"/>
+        <div class="photo-overlay"><span>View</span></div>
+      </div>
+      <div class="photo-info">
+        <strong>Baking Pans &amp; Carrier</strong>
+        <span>Baking sheets, pans &amp; an insulated food carrier</span>
+      </div>
+    </div>
+
+    <div class="photo-card" onclick="openLightbox(this)">
+      <div class="photo-wrap">
+        <img src="images/IMG_0066.JPG" alt="Food Storage Containers" loading="lazy"/>
+        <div class="photo-overlay"><span>View</span></div>
+      </div>
+      <div class="photo-info">
+        <strong>Food Storage Containers</strong>
+        <span>Round &amp; square lidded containers in multiple sizes</span>
+      </div>
+    </div>
+
+    <div class="photo-card" onclick="openLightbox(this)">
+      <div class="photo-wrap">
+        <img src="images/IMG_0067.JPG" alt="Crockpot Slow Cooker" loading="lazy"/>
+        <div class="photo-overlay"><span>View</span></div>
+      </div>
+      <div class="photo-info">
+        <strong>Crockpot Slow Cooker</strong>
+        <span>Full-size Crockpot — perfect for easy meals</span>
+      </div>
+    </div>
+
+    <div class="photo-card" onclick="openLightbox(this)">
+      <div class="photo-wrap">
+        <img src="images/IMG_0068.JPG" alt="Serving Bowls & Party Platter" loading="lazy"/>
+        <div class="photo-overlay"><span>View</span></div>
+      </div>
+      <div class="photo-info">
+        <strong>Serving Bowls &amp; Party Platter</strong>
+        <span>Serving bowls plus a football-themed chip &amp; dip platter</span>
+      </div>
+    </div>
+
+    <div class="photo-card" onclick="openLightbox(this)">
+      <div class="photo-wrap">
+        <img src="images/IMG_0070.JPG" alt="Kitchen Towels & Oven Mitt" loading="lazy"/>
+        <div class="photo-overlay"><span>View</span></div>
+      </div>
+      <div class="photo-info">
+        <strong>Kitchen Towels &amp; Oven Mitt</strong>
+        <span>Full drawer of kitchen towels, washcloths &amp; oven mitt</span>
+      </div>
+    </div>
+
+    <div class="photo-card" onclick="openLightbox(this)">
+      <div class="photo-wrap">
+        <img src="images/IMG_0071.JPG" alt="Utility Drawer" loading="lazy"/>
+        <div class="photo-overlay"><span>View</span></div>
+      </div>
+      <div class="photo-info">
+        <strong>Utility Drawer</strong>
+        <span>Scissors, notepad, pens &amp; bag clothespins</span>
+      </div>
+    </div>
+
+    <div class="photo-card" onclick="openLightbox(this)">
+      <div class="photo-wrap">
+        <img src="images/IMG_0072.JPG" alt="Measuring Tools & More" loading="lazy"/>
+        <div class="photo-overlay"><span>View</span></div>
+      </div>
+      <div class="photo-info">
+        <strong>Measuring Tools &amp; More</strong>
+        <span>Measuring cups, spoons, pizza cutter &amp; kitchen shears</span>
+      </div>
+    </div>
+
+    <div class="photo-card" onclick="openLightbox(this)">
+      <div class="photo-wrap">
+        <img src="images/IMG_0073.JPG" alt="Flatware Set" loading="lazy"/>
+        <div class="photo-overlay"><span>View</span></div>
+      </div>
+      <div class="photo-info">
+        <strong>Flatware Set</strong>
+        <span>Full set of forks, steak knives &amp; spoons</span>
+      </div>
+    </div>
+
+    <div class="photo-card" onclick="openLightbox(this)">
+      <div class="photo-wrap">
+        <img src="images/IMG_0074.JPG" alt="Utensil Drawer" loading="lazy"/>
+        <div class="photo-overlay"><span>View</span></div>
+      </div>
+      <div class="photo-info">
+        <strong>Utensil Drawer</strong>
+        <span>Flatware, chef knives &amp; lighters</span>
+      </div>
+    </div>
+
+    <div class="photo-card" onclick="openLightbox(this)">
+      <div class="photo-wrap">
+        <img src="images/IMG_0075.JPG" alt="Pantry Drawer" loading="lazy"/>
+        <div class="photo-overlay"><span>View</span></div>
+      </div>
+      <div class="photo-info">
+        <strong>Pantry Drawer</strong>
+        <span>Hefty bags, heavy-duty foil, wax paper &amp; bamboo cutting boards</span>
+      </div>
+    </div>
+
+    <div class="photo-card" onclick="openLightbox(this)">
+      <div class="photo-wrap">
+        <img src="images/IMG_0077.JPG" alt="Floral Dinnerware — Bowls" loading="lazy"/>
+        <div class="photo-overlay"><span>View</span></div>
+      </div>
+      <div class="photo-info">
+        <strong>Floral Dinnerware — Bowls</strong>
+        <span>Beautiful floral ceramic bowls &amp; a covered soup tureen</span>
+      </div>
+    </div>
+
+    <div class="photo-card" onclick="openLightbox(this)">
+      <div class="photo-wrap">
+        <img src="images/IMG_0078.JPG" alt="Floral Dinnerware — Plates" loading="lazy"/>
+        <div class="photo-overlay"><span>View</span></div>
+      </div>
+      <div class="photo-info">
+        <strong>Floral Dinnerware — Plates</strong>
+        <span>Dinner plates, serving platters &amp; a decorative colander</span>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="f-logo">L<em>V</em>iew <span style="color:var(--taupe);font-weight:300">Properties</span></div>
+    <div class="f-copy">© 2025 LView Properties</div>
+    <a href="https://www.airbnb.com/rooms/1598025345806210863" target="_blank" class="f-link">Book on Airbnb →</a>
+  </footer>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     SMART DEVICES PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-devices">
+  <div class="page-header">
+    <p class="eyebrow">✦ Full Transparency</p>
+    <h1>Smart Devices &amp;<br/>Safety Equipment</h1>
+    <p>We believe you should know exactly what's in the home. Here's every device, where it is, and what it does.</p>
+  </div>
+
+  <div class="privacy-box">
+    <p>🔒 <strong>Your privacy is fully protected.</strong> None of our devices record audio, video, or personal data. All are disclosed in compliance with Airbnb's policies and local regulations. Have questions? Call us at <a href="tel:4454489916">445-448-9916</a>.</p>
+  </div>
+
+  <div class="device-grid">
+
+    <div class="device-full reveal">
+      <div class="device-photo">
+        <img src="images/IMG_9183.JPG" alt="Carbon Monoxide Detector" loading="lazy"/>
+      </div>
+      <div class="device-body">
+        <div class="device-badge">🌫️ Safety</div>
+        <h3>Carbon Monoxide Detector</h3>
+        <p>This "Protect" plug-in CO detector is installed in wall outlets throughout the home. The small display shows real-time temperature and CO level. It is there entirely for your safety — if it alarms, please exit immediately and call 911. Under normal use, you'll never need to interact with it.</p>
+        <span class="device-loc">📍 Wall outlets throughout the home</span>
+      </div>
+    </div>
+
+    <div class="device-full reveal">
+      <div class="device-photo">
+        <img src="images/IMG_9186.JPG" alt="Water Leak Sensor" loading="lazy"/>
+      </div>
+      <div class="device-body">
+        <div class="device-badge">💧 Leak Detection</div>
+        <h3>Water Leak Sensor</h3>
+        <p>The small white oval device on the cabinet floor is a water leak sensor. It detects moisture and alerts us immediately if a pipe leaks, protecting both you and the property. It is completely passive — you do not need to touch or interact with it.</p>
+        <span class="device-loc">📍 Under the kitchen sink</span>
+      </div>
+    </div>
+
+    <div class="device-full reveal">
+      <div class="device-photo">
+        <img src="images/IMG_9184.JPG" alt="Honeywell Thermostat" loading="lazy"/>
+      </div>
+      <div class="device-body">
+        <div class="device-badge">🌡️ Climate Control</div>
+        <h3>Honeywell Home Thermostat</h3>
+        <p>Control your comfort with the Honeywell Home smart thermostat on the hallway wall. Tap the screen to adjust temperature. We recommend keeping it between 65–78°F. Please set it to 68°F before checking out.</p>
+        <span class="device-loc">📍 Main hallway wall</span>
+      </div>
+    </div>
+
+    <div class="device-full reveal">
+      <div class="device-photo">
+        <img src="images/IMG_9185.JPG" alt="Layla Noise Monitor" loading="lazy"/>
+      </div>
+      <div class="device-body">
+        <div class="device-badge">🔊 Noise Monitor</div>
+        <h3>Layla Noise Monitor</h3>
+        <p>We use a Layla noise monitor to ensure a peaceful environment for neighbors. This device measures <strong>decibel levels only</strong> — like a sound meter. It does <strong>not</strong> record audio, video, or any conversations. If noise exceeds community guidelines, we may reach out kindly.</p>
+        <span class="device-loc">📍 Living room area outlet</span>
+      </div>
+    </div>
+
+    <div class="device-full reveal">
+      <div class="device-photo">
+        <img src="images/IMG_0069.JPG" alt="Under-Sink Cabinet" loading="lazy"/>
+      </div>
+      <div class="device-body">
+        <div class="device-badge">🧴 Supplies</div>
+        <h3>Under-Sink Cabinet</h3>
+        <p>Under the kitchen sink you'll find cleaning supplies — dish soap and disinfecting wipes — plus the water leak sensor (white oval) and the CO detector plug-in. Feel free to use the cleaning supplies during your stay.</p>
+        <span class="device-loc">📍 Under kitchen sink</span>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="f-logo">L<em>V</em>iew <span style="color:var(--taupe);font-weight:300">Properties</span></div>
+    <div class="f-copy">© 2025 LView Properties</div>
+    <a href="https://www.airbnb.com/rooms/1598025345806210863" target="_blank" class="f-link">Book on Airbnb →</a>
+  </footer>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     CHECKOUT PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-checkout">
+  <div class="page-header">
+    <p class="eyebrow">✦ Before You Go</p>
+    <h1>Checkout<br/>Made Simple</h1>
+    <p>We keep it easy. A full house guidelines book is at the property — here's a quick summary of our checkout steps.</p>
+  </div>
+
+  <div class="checkout-wrap">
+    <div class="step-grid">
+      <div class="step-card reveal">
+        <div class="step-n">01</div>
+        <div class="step-t">Strip the Beds</div>
+        <div class="step-d">Remove all sheets and pillowcases and leave them in a pile on the bed or floor. No need to remake — our cleaning team handles it.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-n">02</div>
+        <div class="step-t">Dishes &amp; Kitchen</div>
+        <div class="step-d">Wash any used dishes or load them in the dishwasher and run it. Give the counters and stovetop a quick wipe-down.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-n">03</div>
+        <div class="step-t">Take Out the Garbage</div>
+        <div class="step-d">Bag all trash and place it in the outdoor bins. Replace the garbage bags inside with fresh ones from under the sink.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-n">04</div>
+        <div class="step-t">Lights &amp; Appliances Off</div>
+        <div class="step-d">Turn off all lights, ceiling fans, and TVs. Double-check that the stove and oven are completely off.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-n">05</div>
+        <div class="step-t">Set the Thermostat</div>
+        <div class="step-d">Set the Honeywell thermostat to 68°F before you leave to keep the home comfortable between stays.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-n">06</div>
+        <div class="step-t">Lock Up</div>
+        <div class="step-d">Close and lock all windows and doors. Return any keys or codes to their original state as instructed in the house guidebook.</div>
+      </div>
+    </div>
+
+    <div class="checkout-note">
+      <div class="checkout-note-icon">📖</div>
+      <div class="checkout-note-text">
+        <strong>House Guidelines Guidebook</strong>
+        <p>A detailed physical guidebook is available at the property when you arrive. It covers WiFi credentials, appliance instructions, local restaurant recommendations, full house rules, and all emergency contacts. Please take a moment to read it on arrival!</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="f-logo">L<em>V</em>iew <span style="color:var(--taupe);font-weight:300">Properties</span></div>
+    <div class="f-copy">© 2025 LView Properties</div>
+    <a href="https://www.airbnb.com/rooms/1598025345806210863" target="_blank" class="f-link">Book on Airbnb →</a>
+  </footer>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     FAQ PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-faq">
+  <div class="page-header">
+    <p class="eyebrow">✦ Got Questions?</p>
+    <h1>Frequently Asked<br/>Questions</h1>
+    <p>Everything guests ask us most — answered honestly and thoroughly.</p>
+  </div>
+
+  <div class="faq-wrap">
+    <div class="faq-sidebar">
+      <h3>Still have a question?</h3>
+      <p>We're quick to respond and happy to help with anything at all — before, during, or after your stay.</p>
+      <a href="tel:4454489916" class="contact-pill"><span class="contact-pill-icon">📞</span> 445-448-9916</a>
+      <a href="mailto:lview@lviewproperties.com" class="contact-pill"><span class="contact-pill-icon">✉️</span> lview@lviewproperties.com</a>
+      <a href="https://www.airbnb.com/rooms/1598025345806210863" target="_blank" class="contact-pill"><span class="contact-pill-icon">🏠</span> Message via Airbnb</a>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-q">What is the Layla noise monitor? <span class="faq-chevron">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">The Layla is a noise-level monitor — not a listening device. It only measures how loud the room is in decibels, similar to a sound meter. It cannot and does not record any audio or conversations. We use it solely to ensure our guests and neighbors enjoy a peaceful environment.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Are there any cameras inside the property? <span class="faq-chevron">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Absolutely not. There are no cameras inside the property. The only monitoring devices are the Layla decibel meter, CO detectors, and water leak sensors — all fully disclosed. Any exterior cameras only cover outdoor entry areas, as disclosed in the Airbnb listing.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">What is that device plugged into the wall outlet? <span class="faq-chevron">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">That's a carbon monoxide (CO) detector. It plugs directly into a wall outlet and displays the current temperature and CO level on a small screen. It's there entirely for your safety. If it beeps rapidly, please evacuate immediately and call 911.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">What is the small white oval device under the sink? <span class="faq-chevron">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">That's a water leak sensor. It sits flat on the cabinet floor and detects any moisture beneath the sink. If a pipe leaks, it immediately alerts us so we can address it quickly. It is completely passive and you'll never need to do anything with it.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">How do I control the temperature? <span class="faq-chevron">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Use the Honeywell Home thermostat on the hallway wall. Tap the screen to wake it and use the +/– controls to adjust. We recommend keeping it between 65–78°F. Before checkout, please set it back to 68°F. Questions? Call us at <a href="tel:4454489916">445-448-9916</a>.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">What time is check-in and check-out? <span class="faq-chevron">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Check-in is at 3:00 PM and check-out is at 11:00 AM. Early check-in or late check-out may be possible — just message us in advance. Please confirm your exact times through the Airbnb platform.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Is the kitchen fully stocked? <span class="faq-chevron">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Yes! The kitchen has pots, pans, a full dinnerware set, mugs, glasses, flatware, measuring cups and spoons, a pizza cutter, kitchen shears, a crockpot, cutting boards, storage bags, aluminum foil, wax paper, food storage containers, and pantry basics. Browse our <button class="faq-inline-btn" onclick="showPage('kitchen')">Kitchen page</button> for photos of every cabinet and drawer.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Where is the house guidebook? <span class="faq-chevron">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">A physical house guidebook is available at the property when you arrive. It covers WiFi credentials, appliance instructions, local restaurant recommendations, full house rules, checkout steps, and all emergency contacts.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Are pets allowed? <span class="faq-chevron">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Please check the current pet policy on our <a href="https://www.airbnb.com/rooms/1598025345806210863" target="_blank">Airbnb listing</a> or message us directly. We appreciate guests being upfront about bringing animals.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">What if something breaks or goes wrong? <span class="faq-chevron">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Contact us immediately at <a href="tel:4454489916">445-448-9916</a> or through Airbnb messaging. We're responsive and will do everything we can to resolve the issue quickly. Accidents happen — we just ask that you let us know right away.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">What are the checkout steps? <span class="faq-chevron">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Strip the beds, wash or load dishes, take out all garbage, turn off all lights and appliances, set the thermostat to 68°F, and lock up. See our full <button class="faq-inline-btn" onclick="showPage('checkout')">Checkout page</button> for details.</div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="f-logo">L<em>V</em>iew <span style="color:var(--taupe);font-weight:300">Properties</span></div>
+    <div class="f-copy">© 2025 LView Properties</div>
+    <a href="https://www.airbnb.com/rooms/1598025345806210863" target="_blank" class="f-link">Book on Airbnb →</a>
+  </footer>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     CONTACT PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="page-header">
+    <p class="eyebrow">✦ We're Here For You</p>
+    <h1>Get In Touch</h1>
+    <p>Questions before your stay, during, or after? We're fast to respond and love hearing from guests.</p>
+  </div>
+
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <h2>Let's talk.</h2>
+      <p>Whether you have a question about a device, need checkout help, or just want to say hello — we're always a call or message away.</p>
+      <a href="tel:4454489916" class="contact-method">
+        <span class="cm-icon">📞</span>
+        <div><div class="cm-label">Phone / Text</div><div class="cm-val">445-448-9916</div></div>
+      </a>
+      <a href="mailto:lview@lviewproperties.com" class="contact-method">
+        <span class="cm-icon">✉️</span>
+        <div><div class="cm-label">Email</div><div class="cm-val">lview@lviewproperties.com</div></div>
+      </a>
+      <a href="https://www.airbnb.com/rooms/1598025345806210863" target="_blank" class="contact-method">
+        <span class="cm-icon">🏠</span>
+        <div><div class="cm-label">Book &amp; Message</div><div class="cm-val">View our Airbnb listing →</div></div>
+      </a>
+    </div>
+
+    <div class="contact-form">
+      <h3>Send us a message</h3>
+      <div id="cf">
+        <div class="fg"><label>Your Name</label><input type="text" id="cf-name" placeholder="Jane Smith"/></div>
+        <div class="fg"><label>Email</label><input type="email" id="cf-email" placeholder="jane@example.com"/></div>
+        <div class="fg">
+          <label>Topic</label>
+          <select id="cf-topic">
+            <option value="">Select a topic...</option>
+            <option>Booking Inquiry</option>
+            <option>Question About the Property</option>
+            <option>Smart Device Question</option>
+            <option>Checkout Help</option>
+            <option>Feedback</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fg"><label>Message</label><textarea id="cf-msg" placeholder="What would you like to know?"></textarea></div>
+        <button class="form-btn" onclick="submitForm()">Send Message ✦</button>
+      </div>
+      <div class="form-success" id="cf-success">
+        <div style="font-size:2rem;margin-bottom:.5rem;">✦</div>
+        Message received! We'll be in touch soon.
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="f-logo">L<em>V</em>iew <span style="color:var(--taupe);font-weight:300">Properties</span></div>
+    <div class="f-copy">© 2025 LView Properties</div>
+    <a href="https://www.airbnb.com/rooms/1598025345806210863" target="_blank" class="f-link">Book on Airbnb →</a>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
